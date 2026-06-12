@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>CRUD ML Project</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>CRUD</h1>
+
+    <form action="/add" method="POST">
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Enter Name"
+            required>
+
+        <input
+            type="number"
+            name="age"
+            placeholder="Enter Age"
+            required>
+
+        <button type="submit">
+            ADD
+        </button>
+
+    </form>
+
+    <h2>Records</h2>
+
+    <table>
+
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Predicted Group</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for person in people %}
+
+        <tr>
+
+            <td>{{ person.name }}</td>
+
+            <td>{{ person.age }}</td>
+
+            <td>{{ person.category }}</td>
+
+            <td>
+
+                <a href="/edit/{{ loop.index0 }}"
+                   class="update-btn">
+                    Update
+                </a>
+
+                <a href="/delete/{{ loop.index0 }}"
+                   class="delete-btn">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>
